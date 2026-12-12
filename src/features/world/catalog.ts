@@ -5,6 +5,8 @@ export const environments = [
   { id: 'night', label: 'Noche', icon: '☾', file: 'night.webp' },
 ] as const
 
+export type Environment = typeof environments[number]
+
 export function landscape(file: string) {
   return import.meta.env.BASE_URL + 'assets/world/' + file
 }

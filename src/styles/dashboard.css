@@ -1,0 +1,217 @@
+.app-shell main:has(> .dashboard) {
+  width: min(100%, 96rem);
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.dashboard {
+  --dashboard-gap: clamp(1rem, 1.6vw, 1.75rem);
+  display: grid;
+  gap: var(--dashboard-gap);
+  grid-template-columns: minmax(0, 1fr) clamp(14rem, 16vw, 18rem);
+  grid-template-areas:
+    "header header"
+    "crops registration"
+    "summaries registration"
+    "activity registration";
+  align-items: start;
+}
+
+.dashboard > * { min-width: 0; }
+
+/* Keep the valley visible below the heading on wide screens. */
+@media (min-width: 1300px) {
+  .dashboard {
+    grid-template-columns: clamp(0rem, 50vw - 38rem, 15rem) minmax(0, 1fr) clamp(14rem, 16vw, 18rem);
+    grid-template-areas:
+      "header header header"
+      ". crops registration"
+      ". summaries registration"
+      ". activity registration";
+  }
+}
+
+.home-header {
+  grid-area: header;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding-inline: clamp(0rem, 12vw - 9rem, 5rem);
+}
+.home-header h1 {
+  color: var(--cream);
+  background: #102c2bde;
+  text-shadow: 2px 3px #151a15;
+  padding: var(--space-md) var(--space-xl);
+  font-size: clamp(1.75rem, 3vw, 3rem);
+}
+.cycle {
+  width: min(100%, 32rem);
+  padding: var(--space-md);
+  border: 3px solid #a27d4d;
+  color: var(--cream);
+  background: var(--night);
+  box-shadow: 0 0 0 2px #332119, inset 0 0 0 2px #3a2a20;
+}
+.cycle legend {
+  margin-inline: auto;
+  padding: .2rem .85rem;
+  background: var(--wood);
+  border: 2px solid #b99356;
+  font-weight: 700;
+}
+.cycle-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); }
+.cycle-option { position: relative; cursor: pointer; min-width: 0; }
+.cycle-option input { position: absolute; opacity: 0; }
+.cycle-option > span {
+  display: grid;
+  padding: .2rem;
+  border: 2px solid #9e794c;
+  background: var(--wood);
+  text-align: center;
+}
+.cycle-option img { width: 100%; aspect-ratio: 16 / 9; max-height: 4.25rem; object-fit: cover; }
+.cycle-option b { padding: var(--space-xs) .15rem; font-size: .875rem; }
+.cycle-option input:checked + span { border-color: var(--selected-border); box-shadow: var(--selected-shadow); }
+.cycle-option input:focus-visible + span { outline: var(--focus-on-dark); outline-offset: var(--focus-offset); }
+
+.cultivations { grid-area: crops; }
+.cultivations > h2 {
+  width: fit-content;
+  margin: 0 auto var(--space-md);
+  padding: .4rem var(--space-xl);
+  color: var(--cream);
+  background: var(--wood);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 2px #321e14, 0 4px 6px #21120888;
+  font-size: clamp(1.25rem, 1.5vw, 1.6rem);
+}
+.cultivation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dashboard-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cultivation-card {
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  align-items: center;
+  min-height: clamp(9rem, 11vw, 12rem);
+  border: var(--panel-border);
+  background: var(--parchment);
+  box-shadow: var(--panel-shadow);
+}
+.cultivation-card h3 { padding: var(--space-md); text-align: center; }
+.tree-art {
+  display: grid;
+  position: relative;
+  place-items: center;
+  align-self: stretch;
+  background: linear-gradient(#a3b6a7, #e8e1b9 78%, #819157 79%);
+}
+.tree-art img { height: 100%; max-width: 100%; object-fit: contain; image-rendering: pixelated; }
+.tree-shape { position: relative; width: 6rem; height: 6rem; }
+.tree-shape::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 1.7rem;
+  z-index: 1;
+  background: linear-gradient(145deg, #b3ad59, #527140 45%, #344f37);
+  clip-path: polygon(14% 28%, 27% 28%, 27% 11%, 44% 11%, 44% 0, 68% 0, 68% 18%, 84% 18%, 84% 32%, 96% 32%, 96% 68%, 81% 68%, 81% 84%, 63% 84%, 63% 100%, 32% 100%, 32% 84%, 10% 84%, 10% 68%, 0 68%, 0 46%, 14% 46%);
+}
+.tree-shape.jacaranda::before { background: linear-gradient(145deg, #e7b5da, #a568a5 50%, #654264); }
+.tree-shape i { position: absolute; inset: 3rem 2.5rem 0; background: linear-gradient(90deg, #51331e, #a46d43, #593620); }
+
+.dashboard-registration {
+  grid-area: registration;
+  margin-top: 3.6rem;
+  padding: var(--space-md);
+  border: var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  background: var(--wood);
+  text-align: center;
+  color: var(--ink);
+}
+.dashboard-registration .button {
+  width: 100%;
+  min-height: 3.25rem;
+  font-size: 1.1rem;
+  border-color: var(--gold);
+}
+.dashboard-registration .button:focus-visible { outline: var(--focus-on-dark); }
+.dashboard-registration section {
+  background: var(--parchment);
+  margin-top: var(--space-md);
+  padding: var(--space-xl) var(--space-lg);
+}
+.dashboard-summaries {
+  grid-area: summaries;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--dashboard-gap);
+}
+.dashboard-activity { grid-area: activity; }
+.dashboard-activity a {
+  display: inline-block;
+  color: #304a20;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.dashboard .panel { padding: clamp(1rem, 1.6vw, 1.75rem); }
+.dashboard .panel h2, .dashboard-registration h2 { font-size: clamp(1.2rem, 1.5vw, 1.55rem); }
+.dashboard p:last-child { margin-bottom: 0; }
+.pending-label {
+  width: fit-content;
+  padding: .15rem .55rem;
+  background: #624727;
+  color: var(--cream);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.dashboard-registration .pending-label { margin-inline: auto; }
+
+@media (max-width: 1130px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "registration" "crops" "summaries" "activity";
+  }
+  .dashboard-registration {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+  .dashboard-registration .button { width: auto; flex-shrink: 0; }
+  .dashboard-registration section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: var(--space-md);
+  }
+  .dashboard-registration .pending-label { margin: 0; }
+  .dashboard-registration p:last-child { display: none; }
+}
+
+@media (max-width: 960px) {
+  .home-header { justify-content: center; }
+}
+@media (max-width: 640px) {
+  .cultivation-grid, .dashboard-summaries { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-registration { display: block; }
+  .dashboard-registration .button { width: 100%; }
+  .dashboard-registration section { margin-top: var(--space-sm); justify-content: center; }
+  .dashboard-registration h2 { font-size: 1rem; }
+  .home-header h1 { padding: var(--space-sm) var(--space-lg); }
+}
+
+@media (max-width: 430px) {
+  .cycle-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

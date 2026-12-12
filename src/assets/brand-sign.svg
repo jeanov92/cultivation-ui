@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 68" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="timber" x2="0" y2="1">
+      <stop stop-color="#c88746"/><stop offset=".2" stop-color="#76401e"/>
+      <stop offset=".6" stop-color="#593119"/><stop offset=".94" stop-color="#472516"/>
+      <stop offset="1" stop-color="#ad6835"/>
+    </linearGradient>
+    <pattern id="grain" width="46" height="14" patternUnits="userSpaceOnUse">
+      <path fill="#ffc675" opacity=".23" d="M0 1h17V0h8v1h4v1h17v1H28V2h-4V1h-6v1H0zM3 5h11v1H3zM33 9h13v1H33zM0 9h8v1H0zM10 12h19v1H10z"/>
+      <path fill="#2a130e" opacity=".42" d="M0 3h11v1H0zM12 3h6V2h5v1h3v1h13v1H25V4h-3V3h-4v1h-6zM0 7h7v1h17V7h6v1h4v1h-5V8h-4v1H6V8H0zM16 10h14v1H16zM35 12h11v1H35z"/>
+    </pattern>
+    <path id="board" d="M7 23h4v-5h4v-2h31v-4h4V8h4V5h6V3h8v2h6v3h4v4h4v4h31v2h4v5h4v30h-4v5h-5v2H16v-2h-5v-5H7z"/>
+    <g id="bolt">
+      <path fill="#32180e" d="M0 1h1V0h3v1h1v4H1V4H0z"/>
+      <path fill="#be7935" d="M1 1h3v3H1z"/><path fill="#ffe291" d="M1 1h2v1H1z"/>
+    </g>
+    <g id="ivy">
+      <path fill="#243113" d="M1 4h3V1h6v6H8v2H6v2H1z"/>
+      <path fill="#6d8c21" d="M2 5h3V3h4v3H7v2H5v1H2z"/>
+      <path fill="#c5d643" d="M2 5h3V3h4v1H6v2H4v1H2z"/>
+    </g>
+    <g id="corner">
+      <path stroke="#292111" stroke-width="2" fill="none" d="M27 14H14v3H8v8H5v14h4v9"/>
+      <use href="#ivy" x="11" y="9"/><use href="#ivy" x="2" y="16"/>
+      <use href="#ivy" transform="translate(19 19) scale(-1 .85)"/>
+      <use href="#ivy" transform="translate(0 35) scale(.85 -1)"/>
+      <use href="#ivy" transform="translate(14 35) scale(-.8 .8)"/>
+      <use href="#ivy" transform="translate(3 41) scale(.7 .7)"/>
+      <path fill="#ffe792" d="M7 25h2v2H7zM10 28h2v2h-2zM20 14h2v2h-2z"/>
+    </g>
+  </defs>
+  <use href="#board" y="3" stroke="#221209" stroke-width="5"/>
+  <use href="#board" fill="url(#timber)" stroke="#361b0e" stroke-width="4"/>
+  <use href="#board" fill="url(#grain)" stroke="#dc9851" stroke-width="1.5"/>
+  <path stroke="#32190f" stroke-width="1.5" fill="none" d="M11 28h106M12 51h104M17 55h94"/>
+  <path stroke="#fdc678" fill="none" d="M16 17h29M83 17h29M23 52h63M18 58h92"/>
+  <use href="#bolt" x="14" y="21"/><use href="#bolt" x="109" y="21"/>
+  <use href="#bolt" x="14" y="50"/><use href="#bolt" x="109" y="50"/>
+  <path fill="#281b0e" d="M49 12h10v2h4v2h2v-3h3v-2h4V9h8v7h-2v4h-4v2h-7v5h3v3H58v-3h4v-5h-6v-2h-4v-3h-3z"/>
+  <path fill="#89b329" d="M51 13h7v2h4v2h1v4h-6v-2h-4v-3h-2zM64 18h2v-4h3v-2h4v-1h5v5h-2v3h-3v2h-7v7h-3v-7h1z"/>
+  <path fill="#ebeb64" d="M51 13h7v2h4v2h-5v-2h-6zM66 15h3v-2h4v-2h5v2h-4v2h-4v2h-4zM63 22h1v6h-1z"/>
+  <path fill="#476421" d="M56 16h3v2h2v1h2v2h-3v-2h-2v-1h-2zM66 19h3v-2h3v-1h3v1h-2v2h-3v1h-4z"/>
+  <use href="#corner"/><use href="#corner" transform="translate(128 0) scale(-1 1)"/>
+  <use href="#ivy" transform="translate(9 58) scale(1 .8)"/>
+  <use href="#ivy" transform="translate(26 58) scale(-.8 1)"/>
+  <use href="#ivy" transform="translate(119 57) scale(-1 1)"/>
+</svg>

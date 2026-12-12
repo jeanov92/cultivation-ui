@@ -1,0 +1,45 @@
+@layer base {
+  :root {
+    --font-reading: Georgia, "Times New Roman", serif;
+    --font-heading: var(--font-reading);
+    --size-title: clamp(1.9rem, 5vw, 3.3rem);
+    --size-section: clamp(1.35rem, 3vw, 1.9rem);
+    --size-card: 1.3rem;
+
+    --space-xs: .25rem;
+    --space-sm: .5rem;
+    --space-md: .75rem;
+    --space-lg: 1rem;
+    --space-xl: 1.5rem;
+    --space-2xl: 2rem;
+    --panel-padding: clamp(1rem, 3vw, 2rem);
+    --control-height: 2.75rem;
+
+    --ink: #2c2115;
+    --cream: #fff0d1;
+    --gold: #d8a963;
+    --edge: #694425;
+    --forest: #192823;
+    --world-fallback: #28463e;
+    --night: #1d2e36f5;
+    --error: #751e15;
+    --wood: repeating-linear-gradient(3deg, #ffffff00 0 7px, #190e081f 8px 10px),
+      linear-gradient(160deg, #63462e, #2c1c15);
+    --parchment: radial-gradient(ellipse at 40% 30%, #fff2d6, #f2d9ac 72%, #dfbd89);
+    --action: linear-gradient(#49642d, #2b4320);
+    --action-danger: linear-gradient(#843f2e, #652717);
+    --action-secondary: #f1d39b;
+
+    --panel-border: 4px solid var(--edge);
+    --panel-shadow: 0 0 0 2px var(--gold), 4px 6px #20130eb0, inset 0 0 0 2px #aa7748;
+    --button-border: 2px solid #71502a;
+    --button-shadow: inset 0 0 0 1px #d8b570, 2px 2px #543820;
+    --focus-ring: 3px solid #14658a;
+    --focus-on-dark: 2px solid #fff0bf;
+    --focus-offset: 4px;
+    --hover-brightness: 1.13;
+    --disabled-opacity: .72;
+    --selected-border: #ffe38b;
+    --selected-shadow: 0 0 0 2px #bfa15e;
+  }
+}

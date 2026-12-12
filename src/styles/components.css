@@ -1,0 +1,60 @@
+.panel {
+  padding: var(--panel-padding);
+  background: var(--parchment);
+  border: var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  overflow-wrap: anywhere;
+}
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: 1.1rem; }
+.button {
+  display: inline-flex;
+  padding: .56rem .85rem;
+  min-height: var(--control-height);
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-decoration: none;
+  border: var(--button-border);
+  color: #fff4d6;
+  background: var(--action);
+  box-shadow: var(--button-shadow);
+}
+.button:not(:disabled):hover { filter: brightness(var(--hover-brightness)); }
+.button:not(:disabled):active { box-shadow: inset 0 2px 4px #20130e66; }
+.button.secondary { background: var(--action-secondary); color: var(--ink); }
+.button.danger { background: var(--action-danger); }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: var(--space-md); border-bottom: 1px solid #a68151; vertical-align: top; }
+th { background: #d3ad74; }
+td a, .detail > a, .editor > a { text-decoration: underline; text-underline-offset: .2em; }
+td:nth-last-child(-n+2) { white-space: nowrap; }
+.detail h1, .editor h1 { margin: .65rem 0 1rem; }
+.detail dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md) 1.5rem; margin-bottom: var(--space-xl); }
+.detail dt { font-weight: 700; }
+.notes { white-space: pre-wrap; }
+.actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+.editor { max-width: 56rem; }
+.form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+.field { display: grid; gap: .3rem; align-content: start; }
+.field label { font-weight: 700; }
+.field input, .field textarea {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  border: 1px solid #886642;
+  padding: .55rem;
+  background: #fffaeb;
+}
+.field textarea { resize: vertical; }
+.field [aria-invalid="true"] { border: 2px solid #893829; }
+.field-error, .load-error { color: var(--error); }
+.full-width { grid-column: 1 / -1; }
+dialog.panel { position: fixed; inset: 0; margin: auto; width: min(31rem, calc(100% - 2rem)); }
+dialog::backdrop { background: #161710aa; }
+
+@media (max-width: 430px) {
+  .form-fields { grid-template-columns: 1fr; }
+  .detail dl { gap: var(--space-sm) 1rem; }
+}
