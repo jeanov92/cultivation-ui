@@ -1,8 +1,8 @@
 export const environments = [
-  { id: 'morning', label: 'Mañana', icon: '☀', file: 'morning.webp' },
-  { id: 'afternoon', label: 'Tarde', icon: '◉', file: 'afternoon.webp' },
-  { id: 'sunset', label: 'Atardecer', icon: '◒', file: 'sunset.webp' },
-  { id: 'night', label: 'Noche', icon: '☾', file: 'night.webp' },
+  { id: 'morning', label: 'Mañana', file: 'morning.webp' },
+  { id: 'afternoon', label: 'Tarde', file: 'afternoon.webp' },
+  { id: 'sunset', label: 'Atardecer', file: 'sunset.webp' },
+  { id: 'night', label: 'Noche', file: 'night.webp' },
 ] as const
 
 export type Environment = typeof environments[number]

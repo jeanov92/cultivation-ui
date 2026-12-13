@@ -3,7 +3,8 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import { LoadError, Panel } from '../../components/Panels'
 import { cultivationNames, sessionList } from '../sessions/api'
-import { environments, landscape, treeForCultivation, type Environment, type TreeAsset } from '../world/catalog'
+import { DashboardHeader } from './DashboardHeader'
+import { treeForCultivation, type Environment, type TreeAsset } from '../world/catalog'
 
 interface DashboardPageProps {
   selected: Environment
@@ -28,24 +29,7 @@ export function DashboardPage({ selected, onSelect }: DashboardPageProps) {
 
   return (
     <div className="dashboard">
-      <header className="home-header">
-        <h1>Mundo Vivo</h1>
-        <fieldset className="cycle">
-          <legend>El ciclo del día</legend>
-          <div className="cycle-options">
-            {environments.map((environment) => (
-              <label className="cycle-option" key={environment.id}>
-                <input type="radio" name="environment" value={environment.id}
-                  checked={selected.id === environment.id} onChange={() => onSelect(environment)} />
-                <span>
-                  <img src={landscape(environment.file)} alt="" />
-                  <b><span aria-hidden="true">{environment.icon}</span> {environment.label}</b>
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      </header>
+      <DashboardHeader selected={selected} onSelect={onSelect} />
 
       <aside className="dashboard-registration" aria-label="Registro de sesiones">
         <Link className="button" to="/sesiones/nueva">+ Nueva sesión</Link>
