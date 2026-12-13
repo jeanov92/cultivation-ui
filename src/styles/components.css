@@ -78,7 +78,8 @@
 }
 .button.danger { --button-face: var(--action-danger); text-shadow: 0 2px #3a160e; }
 
-.table-scroll { overflow-x: auto; }
+.table-scroll { overflow-x: auto; overflow-wrap: normal; }
+.table-scroll td:nth-child(-n+2) { min-width: 9rem; overflow-wrap: anywhere; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: var(--space-md); border-bottom: 1px solid #a68151; vertical-align: top; }
 th { background: #d3ad74; }
@@ -91,7 +92,7 @@ td:nth-last-child(-n+2) { white-space: nowrap; }
 .actions { display: flex; gap: .7rem; flex-wrap: wrap; }
 .editor { max-width: 56rem; }
 .form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
-.field { display: grid; gap: .3rem; align-content: start; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; align-content: start; }
 .field label { font-weight: 700; }
 .field input, .field textarea {
   width: 100%;

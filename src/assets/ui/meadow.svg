@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 30" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <defs>
+    <g id="rock">
+      <path fill="#463c39" d="M0 9V6h2V3h2V1h6V0h5v3h2v4h2v3H0z"/>
+      <path fill="#82736b" d="M1 8V6h2V4h2V2h9v2h2v4z"/>
+      <path fill="#dac797" d="M3 6V4h2V2h6V1h3v2h-4v2H6v1z"/>
+      <path fill="#564846" d="M7 7h4V5h3v3H7z"/>
+    </g>
+    <g id="grass">
+      <path fill="#324224" d="M0 7h2V4h2V2h2v3h2V0h2v6h2V3h4v2h-2v3H0z"/>
+      <path fill="#a7bb38" d="M1 5h2V3h2v3h2v1H3zM8 1h1v3H8zM11 6h2V4h1v3h-3z"/>
+      <path fill="#ffde71" d="M5 1h2v2H5zM12 2h2v2h-2z"/>
+    </g>
+  </defs>
+  <path fill="#556525" d="M0 8h9v2h9V8h16V6h16V5h26v3h20v2h24v20H0z"/>
+  <path fill="#969d36" d="M0 11h25V9h16V7h34v2h12v2h33v15H0z"/>
+  <path fill="#d3c058" d="M14 12h26v2H29v2H17zM54 14h34v-3h9v3h8v5H81v2H53v-3H33v-2h21z"/>
+  <path fill="#58412c" d="M0 19h11v2h22v-2h14v3h22v-3h19v2h20v-2h12v11H0z"/>
+  <path fill="#957043" d="M9 23h17v2H13zM34 21h8v3h8v4H32zM53 24h11v3H53zM75 22h14v4H73z"/>
+  <use href="#grass" x="5" y="3"/><use href="#grass" x="90" y="4"/>
+  <use href="#rock" x="-4" y="8"/><use href="#rock" x="12" y="13"/>
+  <use href="#rock" x="91" y="13"/><use href="#rock" x="104" y="10"/>
+  <use href="#grass" x="1" y="14"/><use href="#grass" x="26" y="12"/>
+  <use href="#grass" x="79" y="12"/><use href="#grass" x="104" y="16"/>
+  <use href="#rock" x="20" y="23"/><use href="#rock" x="64" y="23"/>
+  <use href="#grass" x="11" y="21"/><use href="#grass" x="45" y="19"/><use href="#grass" x="89" y="22"/>
+</svg>

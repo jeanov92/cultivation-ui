@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 112 112" shape-rendering="crispEdges">
+  <defs>
+    <g id="bough">
+      <path fill="#352350" d="M0 10h2V7h3V5h4V2h5V0h6v2h5v2h3v3h3v4h2v5h-3v2h-4v3h-6v-1h-3v3h-5v-2H9v-2H4v-2H1v-4H0z"/>
+      <path fill="#583680" d="M1 10h2V7h4V5h4V3h4V1h4v2h6v2h2v3h3v4h2v3h-4v-2h-2v4h-5v2h-4v-3h-2v4h-4v-3H8v-2H5v2H3v-5H1z"/>
+      <path fill="#8555b5" d="M2 10h2V8h2V6h6V4h3V2h4v2h5v2h3v3h2v4h-3v-2h-3v3h-4v-2h-3v3h-4v-2H8v-2H6v3H3v-2H2z"/>
+      <path fill="#b379d3" d="M4 9h3V6h5V4h3V2h5v2h4v2h2v2h-4v1h-4V7h-3v3h-4v2H9V9H6v2H4zM21 11h2v2h-2zM13 14h2v1h-2zM26 9h2v2h-2z"/>
+      <path fill="#eaa4f6" d="M6 7h3V6h3V4h4V2h3v2h-2v2h-4v2h-3V7H8v2H6zM20 5h3v2h-3zM3 10h2v2H3zM15 8h2v1h-2z"/>
+      <path fill="#ffe1ff" d="M8 6h2v1H8zM12 4h3v1h-3zM16 2h2v1h-2zM5 9h1v1H5z"/>
+      <path fill="#523475" d="M11 16h2v1h-2zM22 15h3v1h-3zM18 10h1v2h-1zM8 13h2v1H8zM27 14h2v1h-2z"/>
+      <path fill="#be80e4" d="M6 18h2v2H6zM3 21h1v1H3zM22 20h2v2h-2zM28 17h2v2h-2z"/>
+    </g>
+    <g id="twig">
+      <path fill="#345527" d="M3 7V4H0V1h2v1h2v2h1V1h2V0h2v3H7v2H5v2z"/>
+      <path fill="#a9c13c" d="M1 1h1v1H1zM6 1h2v1H6z"/>
+    </g>
+  </defs>
+  <!-- Low ground cover and cast shadow -->
+  <path fill="#583719" opacity=".22" d="M16 94h9v-3h53v2h13v2h8v2h-8v2H76v2H36v-1H23v-2H12v-2h4z"/>
+  <path fill="#35432a" d="M16 94h7v-3h8v-2h8v-2h9v-1h18v1h6v2h7v2h8v2h6v2h-9v2H68v1H43v-1H30v-1H16z"/>
+  <path fill="#718332" d="M19 93h8v-3h8v-2h12v2h23v-2h6v3h7v1h5v2H75v1H57v-1H40v2H29v-2H19z"/>
+  <path fill="#c1b83e" d="M25 91h6v-2h7v1h-3v2H25zM39 92h6v2h-6zM67 92h6v-1h4v2H67zM82 93h3v1h-3z"/>
+  <use href="#twig" x="22" y="85"/><use href="#twig" x="74" y="84"/>
+  <!-- Branches and roots -->
+  <path fill="#372036" d="M16 32l14 19 13 5 7 9 1-15-15-20 4-4 13 17 5-20 6 2-7 23-1 13 14-12 6-18 4 2-4 14 11-6 7-10 4 2-10 14-15 7-13 12-5 10 3 9 10 5 9 3-17-1-4-2 4 5-5-1-5-4-11 5-9-1 12-5 5-6 1-10-8-13-13-6-14-19z"/>
+  <path fill="#814057" d="M19 39l11 13 12 5 10 12 1-21-11-16 12 14 7-20-6 23-1 16 18-15 5-14-3 14 12-7 10-10-9 12-15 7-14 13-5 11 4 11 9 4-13-3 3 5-6-5-13 6 10-7 3-14-9-14-12-6z"/>
+  <path fill="#e39473" d="M34 55l9 4 8 11-10-10zM53 51h1v11h-1zM56 64l16-13-13 13-4 5zM51 72h1v9h-1zM49 82h2v4h-2zM46 87h4l-9 5zM54 84l5 5-5-2z"/>
+  <!-- Layered canopy -->
+  <use href="#bough" transform="translate(6 34) scale(1.08 0.89)"/>
+  <use href="#bough" transform="translate(93 25) scale(-1.4 1)"/>
+  <use href="#bough" transform="translate(99 34) scale(-1.1 0.84)"/>
+  <use href="#bough" transform="translate(43 33) scale(-0.83 0.76)"/>
+  <use href="#bough" transform="translate(30 24) scale(1.08 0.83)"/>
+  <use href="#bough" transform="translate(80 18) scale(-1.1 0.72)"/>
+  <use href="#bough" transform="translate(19 16) scale(1.24 0.8)"/>
+  <use href="#bough" transform="translate(34 7) scale(1.25 0.88)"/>
+  <use href="#bough" transform="translate(68 13) scale(1 0.84)"/>
+  <use href="#bough" transform="translate(108 29) scale(-0.63 0.73)"/>
+  <use href="#bough" transform="translate(8 45) scale(0.74 0.7)"/>
+  <use href="#bough" transform="translate(75 43) scale(0.81 0.69)"/>
+  <use href="#bough" transform="translate(43 40) scale(-0.55 0.59)"/>
+  <use href="#bough" transform="translate(60 31) scale(0.61 0.62)"/>
+  <!-- Hanging blossoms and scattered petals -->
+  <path fill="#995cbe" d="M11 55h3v7h-2v4h-1zM17 56h2v7h-2zM35 48h2v6h-2zM77 52h3v9h-2v4h-1zM93 51h3v7h-3zM70 40h2v7h-2zM20 71h2v2h-2zM86 81h2v2h-2zM76 73h2v2h-2zM29 91h4v2h-4zM70 92h5v2h-5z"/>
+  <path fill="#efb5ff" d="M15 54h2v3h-2zM22 63h2v2h-2zM86 57h2v4h-2zM95 61h2v2h-2zM72 70h2v2h-2zM23 83h2v2h-2zM30 90h2v2h-2zM66 91h4v1h-4zM72 92h2v1h-2zM43 92h2v1h-2z"/>
+</svg>

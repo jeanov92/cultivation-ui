@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="448" viewBox="0 0 112 112" shape-rendering="crispEdges">
+  <defs>
+    <g id="bough">
+      <path fill="#19362b" d="M0 10h2V7h3V5h4V2h5V0h6v2h5v2h3v3h3v4h2v5h-3v2h-4v3h-6v-1h-3v3h-5v-2H9v-2H4v-2H1v-4H0z"/>
+      <path fill="#315a33" d="M1 10h2V7h4V5h4V3h4V1h4v2h6v2h2v3h3v4h2v3h-4v-2h-2v4h-5v2h-4v-3h-2v4h-4v-3H8v-2H5v2H3v-5H1z"/>
+      <path fill="#578039" d="M2 10h2V8h2V6h6V4h3V2h4v2h5v2h3v3h2v4h-3v-2h-3v3h-4v-2h-3v3h-4v-2H8v-2H6v3H3v-2H2z"/>
+      <path fill="#83a63b" d="M4 9h3V6h5V4h3V2h5v2h4v2h2v2h-4v1h-4V7h-3v3h-4v2H9V9H6v2H4zM21 11h2v2h-2zM13 14h2v1h-2zM26 9h2v2h-2z"/>
+      <path fill="#c8ca48" d="M6 7h3V6h3V4h4V2h3v2h-2v2h-4v2h-3V7H8v2H6zM20 5h3v2h-3zM3 10h2v2H3zM15 8h2v1h-2z"/>
+      <path fill="#f8e781" d="M8 6h2v1H8zM12 4h3v1h-3zM16 2h2v1h-2zM5 9h1v1H5z"/>
+      <path fill="#183e2c" d="M11 16h2v1h-2zM22 15h3v1h-3zM18 10h1v2h-1zM8 13h2v1H8zM27 14h2v1h-2z"/>
+      <path fill="#739640" d="M6 18h2v2H6zM3 21h1v1H3zM22 20h2v2h-2zM28 17h2v2h-2z"/>
+    </g>
+    <g id="leaves">
+      <path fill="#395f29" d="M0 5h3V2h3v1h3V0h3v2h3v4h-4v2H8V6H6v3H3V7H0z"/>
+      <path fill="#93b430" d="M0 4h2V2h3V1h2v2H5v2H3v1H0zM7 4h2V2h3V1h2v3h-3v1H9v2H7z"/>
+      <path fill="#dddc48" d="M1 4h2V2h2v2H3v1H1zM9 3h2V1h2v2h-2v1H9zM5 6h1v1H5z"/>
+      <path fill="#fff69a" d="M3 2h2v1H3zM11 1h1v1h-1z"/>
+    </g>
+    <g id="twig">
+      <path fill="#345527" d="M3 7V4H0V1h2v1h2v2h1V1h2V0h2v3H7v2H5v2z"/>
+      <path fill="#a9c13c" d="M1 1h1v1H1zM6 1h2v1H6z"/>
+    </g>
+  </defs>
+  <!-- Low ground cover and cast shadow -->
+  <path fill="#583719" opacity=".22" d="M16 94h9v-3h53v2h13v2h8v2h-8v2H76v2H36v-1H23v-2H12v-2h4z"/>
+  <path fill="#35432a" d="M16 94h7v-3h8v-2h8v-2h9v-1h18v1h6v2h7v2h8v2h6v2h-9v2H68v1H43v-1H30v-1H16z"/>
+  <path fill="#718332" d="M19 93h8v-3h8v-2h12v2h23v-2h6v3h7v1h5v2H75v1H57v-1H40v2H29v-2H19z"/>
+  <path fill="#c1b83e" d="M25 91h6v-2h7v1h-3v2H25zM39 92h6v2h-6zM67 92h6v-1h4v2H67zM82 93h3v1h-3z"/>
+  <use href="#twig" x="22" y="85"/><use href="#twig" x="74" y="84"/>
+  <!-- Crown in shadow behind the branches -->
+  <use href="#bough" transform="translate(17 35) scale(1.3 1.2)"/>
+  <use href="#bough" transform="translate(77 34) scale(-1.4 1.25)"/>
+  <use href="#bough" transform="translate(60 38) scale(1.16 1)"/>
+  <path fill="#193c2d" d="M21 40h60v13H70v4H59v5H43v-6H32v-5H21z"/>
+  <!-- Trunk, branches and exposed roots -->
+  <path fill="#352518" d="M27 38l8 12 7 3 6 5-5-16 5-3 6 18 5-4 7-17 5 2-6 18 10-5 9-11 4 3-10 12-9 5-8 10-1 7 3 7 7 5 9 2 1 2-15-1-5-2 5 6h-5l-6-4-6 4-6 1 5-6-11 3-6-1 9-4 7-6 3-10-2-8-9-8-8-4-8-12z"/>
+  <path fill="#774322" d="M29 42l6 9 9 4 8 10-6-20 6 14 3 3 7-7 6-14-4 17 10-5 10-10-7 10-10 6-8 11-1 8 3 7 8 5-10-2-4-4 1 6 5 5-8-5-6 5 3-7-12 4 9-7 4-12-2-8-10-9-7-4z"/>
+  <path fill="#bc7232" d="M34 51l11 5 8 10-1 9-3 10-9 6 7-7 3-11-2-9-8-9zM55 66l9-11-2 5 11-6-9 7-7 9-2 10-2-4zM55 81l6 6 8 4-9-2zM51 85l1 4-5 5z"/>
+  <path fill="#f5b850" d="M39 54l6 3 6 8-6-6zM50 70h1v6h-1zM49 77h1v4h-1zM46 85l-5 5 4-2zM59 64l5-5-3 5zM59 88h3v1h-3z"/>
+  <path fill="#472618" d="M54 68h1v6h-1zM55 78h2v4h-2zM51 81h1v4h-1zM57 63h1v3h-1zM54 86l2 5-3-2z"/>
+  <!-- Overlapping sunlit leaf clusters -->
+  <use href="#bough" transform="translate(7 36) scale(1.08 1.04)"/>
+  <use href="#bough" transform="translate(106 35) scale(-1.1 1.09)"/>
+  <use href="#bough" transform="translate(26 28) scale(1.18 1.1)"/>
+  <use href="#bough" transform="translate(55 30) scale(1.07 1.16)"/>
+  <use href="#bough" transform="translate(13 23) scale(1.13 .94)"/>
+  <use href="#bough" transform="translate(98 22) scale(-1.02 1.02)"/>
+  <use href="#bough" transform="translate(38 18) scale(1.19 1.22)"/>
+  <use href="#bough" transform="translate(24 14) scale(.94 .88)"/>
+  <use href="#bough" transform="translate(59 13) scale(.98 1.02)"/>
+  <use href="#bough" transform="translate(36 6) scale(1.16 .94)"/>
+  <use href="#bough" transform="translate(38 40) scale(.68 .74)"/>
+  <use href="#bough" transform="translate(86 48) scale(.56 .57)"/>
+  <use href="#bough" transform="translate(23 50) scale(-.54 .56)"/>
+  <use href="#leaves" x="37" y="8"/><use href="#leaves" x="54" y="6"/>
+  <use href="#leaves" x="17" y="22"/><use href="#leaves" x="32" y="17"/>
+  <use href="#leaves" x="58" y="23"/><use href="#leaves" x="73" y="16"/>
+  <use href="#leaves" x="80" y="25"/><use href="#leaves" x="10" y="38"/>
+  <use href="#leaves" x="32" y="31"/><use href="#leaves" x="51" y="36"/>
+  <use href="#leaves" x="85" y="39"/><use href="#twig" x="19" y="55"/>
+  <use href="#twig" x="69" y="47"/><use href="#twig" x="39" y="42"/>
+  <path fill="#51672a" d="M50 70h2v5h-2v5h-2v4h-3v2h-3v-3h3v-4h2v-4h2zM60 80h2v3h3v2h2v3h-4v-2h-3z"/>
+  <path fill="#c7cf40" d="M49 71h1v3h-1zM47 76h2v1h-2zM45 81h2v2h-2zM61 81h1v2h-1z"/>
+  <use href="#twig" x="31" y="84"/><use href="#twig" x="67" y="83"/>
+  <path fill="#df8942" d="M34 85h4v3h-4zM73 84h2v3h-2zM18 91h3v2h-3z"/>
+  <path fill="#92ab32" d="M7 66h2v2H7zM15 70h3v1h-3zM20 60h1v2h-1zM88 67h2v1h-2zM99 61h1v2h-1zM72 72h2v2h-2zM29 82h2v1h-2z"/>
+  <path fill="#fff195" d="M25 89h2v2h-2zM33 86h2v2h-2zM71 88h2v2h-2zM81 90h2v2h-2z"/>
+</svg>

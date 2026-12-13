@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { ApiError } from '../../api/client'
 import { LoadError, Panel } from '../../components/Panels'
+import { readPreset } from './shortcuts'
 import { cultivationNames, sessionDetail, sessionList, useSaveSession, type Session, type SessionInput } from './api'
 
 function today() {
@@ -28,6 +29,8 @@ export function SessionEditor() {
 }
 
 function SessionForm({ session }: { session?: Session }) {
+  const location = useLocation()
+  const defaults = session ?? readPreset(location.state)
   const [error, setError] = useState<string>()
   const [fields, setFields] = useState<Record<string, string>>({})
   const sessions = useQuery(sessionList)
@@ -96,7 +99,7 @@ function SessionForm({ session }: { session?: Session }) {
       <fieldset disabled={save.isPending} className="form-fields">
         <div className="field">
           <label htmlFor="cultivation">Cultivo</label>
-          <input {...fieldProps('cultivation')} defaultValue={session?.cultivation} list="cultivation-options" required maxLength={255} />
+          <input {...fieldProps('cultivation')} defaultValue={defaults?.cultivation} list="cultivation-options" required maxLength={255} />
           <datalist id="cultivation-options">
             {cultivationNames(sessions.data ?? []).map((name) => <option key={name} value={name} />)}
           </datalist>
@@ -104,7 +107,7 @@ function SessionForm({ session }: { session?: Session }) {
         </div>
         <div className="field">
           <label htmlFor="activity">Actividad</label>
-          <input {...fieldProps('activity')} defaultValue={session?.activity} required maxLength={255} />
+          <input {...fieldProps('activity')} defaultValue={defaults?.activity} required maxLength={255} />
           {fieldError('activity')}
         </div>
         <div className="field">

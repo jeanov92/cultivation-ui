@@ -1,6 +1,9 @@
 /* Match layout breakpoints to the space available at the user's text size. */
 #root { container: app / inline-size; }
 .app-shell { min-height: 100vh; display: grid; grid-template-columns: 14rem minmax(0, 1fr); }
+.skip-link { position: fixed; z-index: 5; inset: 1rem auto auto 1rem; max-width: calc(100% - 2rem); }
+.skip-link:not(:focus) { transform: translateY(calc(-100% - 2rem)); }
+.app-shell main:focus-visible { outline-offset: -4px; }
 .world {
   position: fixed;
   inset: 0;

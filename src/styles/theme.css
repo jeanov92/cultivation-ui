@@ -3,6 +3,7 @@
 @import "./layout.css";
 @import "./components.css";
 @import "./dashboard.css";
+@import "./statistics.css";
 
 @layer base {
   :root {
