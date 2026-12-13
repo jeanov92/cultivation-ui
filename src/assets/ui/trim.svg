@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <defs>
+    <g id="edge">
+      <path fill="#2d180f" d="M0 12V6h2V3h1V2h3V0h30v5H11v2H8v1H7v3H5v1z"/>
+      <path fill="#b77535" d="M1 12V7h2V4h1V3h3V1h29v3H10v2H7v1H6v3H4v2z"/>
+      <path fill="#ffe597" d="M2 11V7h2V5h1V4h2V2h29v1H9v2H6v2H5v2H3v2z"/>
+      <path fill="#ffce6c" d="M7 7h3v3H7z"/>
+      <path fill="#8f4a24" d="M9 8h1v2H7V9h2zM18 1h6v1h-6zM28 2h3v1h-3z"/>
+    </g>
+  </defs>
+  <use href="#edge"/><use href="#edge" transform="rotate(90 24 24)"/>
+  <use href="#edge" transform="rotate(180 24 24)"/><use href="#edge" transform="rotate(270 24 24)"/>
+</svg>

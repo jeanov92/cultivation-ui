@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
-import { LoadError, Panel } from '../../components/Panels'
+import { LoadError, Panel, PanelHeading } from '../../components/Panels'
 import { cultivationNames, sessionList } from '../sessions/api'
 import { DashboardHeader } from './DashboardHeader'
 import { treeForCultivation, type Environment, type TreeAsset } from '../world/catalog'
@@ -31,7 +31,7 @@ export function DashboardPage({ selected, onSelect }: DashboardPageProps) {
     <div className="dashboard">
       <DashboardHeader selected={selected} onSelect={onSelect} />
 
-      <aside className="dashboard-registration" aria-label="Registro de sesiones">
+      <aside className="dashboard-registration ornamental-frame leafy" aria-label="Registro de sesiones">
         <Link className="button" to="/sesiones/nueva">+ Nueva sesión</Link>
         <section>
           <h2>Registro rápido</h2>
@@ -41,7 +41,7 @@ export function DashboardPage({ selected, onSelect }: DashboardPageProps) {
       </aside>
 
       <section className="cultivations" aria-labelledby="cultivations-title">
-        <h2 id="cultivations-title">Mis cultivos</h2>
+        <h2 className="wood-plaque leafy leafy-pair" id="cultivations-title">Mis cultivos</h2>
         {sessions.isPending && <p className="panel" role="status">Cargando cultivos…</p>}
         {sessions.error && (
           <div className="panel">
@@ -51,7 +51,7 @@ export function DashboardPage({ selected, onSelect }: DashboardPageProps) {
         {sessions.isSuccess && (names.length ? (
           <ul className="cultivation-grid">
             {names.map((name) => (
-              <li key={name} className="cultivation-card">
+              <li key={name} className="cultivation-card ornamental-frame">
                 <TreeArt tree={treeForCultivation(name)} />
                 <h3>{name}</h3>
               </li>
@@ -61,20 +61,20 @@ export function DashboardPage({ selected, onSelect }: DashboardPageProps) {
       </section>
 
       <div className="dashboard-summaries">
-        <Panel>
-          <h2>Tu ritmo semanal</h2>
+        <Panel className="leafy">
+          <PanelHeading icon="chart">Tu ritmo semanal</PanelHeading>
           <p className="pending-label">Próximamente</p>
           <p>Tiempo dedicado a cada cultivo durante la semana.</p>
         </Panel>
         <Panel>
-          <h2>Constancia</h2>
+          <PanelHeading icon="sprout">Constancia</PanelHeading>
           <p className="pending-label">Próximamente</p>
           <p>Días de actividad en tu calendario.</p>
         </Panel>
       </div>
 
       <Panel className="dashboard-activity">
-        <h2>Actividad reciente</h2>
+        <PanelHeading icon="book">Actividad reciente</PanelHeading>
         <p>El resumen estará disponible próximamente.</p>
         <Link to="/sesiones">Ver historial de sesiones →</Link>
       </Panel>

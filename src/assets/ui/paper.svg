@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <filter id="fibers" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".13 .29" numOctaves="3" stitchTiles="stitch" seed="15"/>
+    <feColorMatrix values="0 0 0 0 .46  0 0 0 0 .19  0 0 0 0 .06  .6 0 0 0 -.21"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#fibers)" opacity=".30"/>
+  <path fill="#874827" opacity=".16" d="M6 24h2v1H6zM43 29h2v2h-2zM95 71h1v2h-1zM49 113h3v1h-3zM53 111h1v1h-1zM112 141h2v1h-2zM177 123h1v2h-1zM153 34h1v2h-1zM11 167h1v2h-1zM81 38h1v1h-1zM15 76h3v1h-3zM81 160h2v2h-2zM139 175h2v1h-2zM167 86h3v1h-3zM42 7h1v2h-1zM141 42h1v2h-1z"/>
+</svg>

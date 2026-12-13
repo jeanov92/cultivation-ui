@@ -1,3 +1,5 @@
+/* Match layout breakpoints to the space available at the user's text size. */
+#root { container: app / inline-size; }
 .app-shell { min-height: 100vh; display: grid; grid-template-columns: 14rem minmax(0, 1fr); }
 .world {
   position: fixed;
@@ -103,7 +105,7 @@
   font-size: .875rem;
 }
 
-@media (max-width: 800px) {
+@container app (max-width: 50rem) {
   .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .sidebar {
     display: grid;
@@ -126,4 +128,18 @@
   .sidebar nav { grid-column: 1 / -1; margin: 0 0 .5rem; }
   .sidebar nav ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
   .nav-item { min-height: var(--control-height); }
+}
+
+@container app (max-width: 19rem) {
+  .sidebar {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: .5rem;
+    gap: .4rem;
+  }
+  .brand { font-size: 1rem; padding-top: 9%; }
+  .sidebar nav { width: 100%; }
+  .nav-item, .nav-toggle { gap: .3rem; padding: .25rem; overflow-wrap: anywhere; }
+  .nav-item > .nav-icon { width: 1.1rem; }
+  .app-shell main { padding: .5rem; }
 }

@@ -1,28 +1,82 @@
+/* Keep the painted corners at their native size as the rails repeat. */
+.panel, .ornamental-frame {
+  border: 8px solid var(--edge);
+  border-image: var(--panel-frame);
+  border-radius: 17px;
+  box-shadow: var(--panel-shadow);
+  overflow-wrap: anywhere;
+}
 .panel {
   padding: var(--panel-padding);
   background: var(--parchment);
-  border: var(--panel-border);
-  box-shadow: var(--panel-shadow);
-  overflow-wrap: anywhere;
+  background-clip: padding-box;
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid #99613680;
+  box-shadow: 0 1px #fff1cf;
+}
+.panel-heading svg { flex: none; shape-rendering: crispEdges; }
+
+.leafy { position: relative; }
+.leafy::before, .leafy-pair::after {
+  content: "";
+  position: absolute;
+  top: -1.05rem;
+  left: -1.05rem;
+  width: clamp(2.75rem, 4vw, 4.25rem);
+  aspect-ratio: 1;
+  background: url('../assets/ui/ivy.svg') center / contain no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.leafy-pair::after {
+  left: auto;
+  right: -.7rem;
+  transform: scaleX(-1);
+}
+.wood-plaque {
+  color: var(--cream);
+  background: var(--wood);
+  background-clip: padding-box;
+  border: 4px solid var(--edge);
+  border-image: var(--small-frame);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 #291708ad, 0 4px 8px #24150980;
+  font-weight: 700;
+  text-shadow: 0 2px #1b0e08;
 }
 .section-heading { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: 1.1rem; }
 .button {
   display: inline-flex;
-  padding: .56rem .85rem;
+  padding: .48rem .9rem;
   min-height: var(--control-height);
   align-items: center;
   justify-content: center;
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
-  border: var(--button-border);
+  border: 4px solid var(--edge);
+  border-image: var(--small-frame);
+  border-radius: 10px;
   color: #fff4d6;
-  background: var(--action);
+  background: var(--button-grain, var(--wood-grain)), var(--button-face, var(--action));
+  background-clip: padding-box;
   box-shadow: var(--button-shadow);
+  text-shadow: 0 2px #162216;
 }
 .button:not(:disabled):hover { filter: brightness(var(--hover-brightness)); }
-.button:not(:disabled):active { box-shadow: inset 0 2px 4px #20130e66; }
-.button.secondary { background: var(--action-secondary); color: var(--ink); }
-.button.danger { background: var(--action-danger); }
+.button:not(:disabled):active { box-shadow: inset 0 3px 5px #20130e88; }
+.button.secondary {
+  --button-face: var(--action-secondary);
+  --button-grain: var(--paper-grain);
+  color: var(--ink);
+  text-shadow: 0 1px #fff0c9;
+}
+.button.danger { --button-face: var(--action-danger); text-shadow: 0 2px #3a160e; }
 
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
@@ -54,7 +108,16 @@ td:nth-last-child(-n+2) { white-space: nowrap; }
 dialog.panel { position: fixed; inset: 0; margin: auto; width: min(31rem, calc(100% - 2rem)); }
 dialog::backdrop { background: #161710aa; }
 
-@media (max-width: 430px) {
+@container app (max-width: 26.875rem) {
   .form-fields { grid-template-columns: 1fr; }
   .detail dl { gap: var(--space-sm) 1rem; }
+}
+
+@container app (max-width: 19rem) {
+  .panel { padding: .5rem; }
+  .button { max-width: 100%; padding-inline: .4rem; overflow-wrap: anywhere; }
+  .detail dl { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .detail dd { margin-bottom: .5rem; }
+  .panel-heading { flex-wrap: wrap; gap: .25rem; }
+  dialog.panel { width: calc(100% - 1rem); max-width: calc(100% - 1rem); }
 }

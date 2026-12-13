@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <defs>
+    <g id="leaf">
+      <path fill="#252411" d="M0 0h6v1h3v2h2v3h1v6H6v-1H3V9H1V6H0z"/>
+      <path fill="#5a7b19" d="M1 1h5v1h2v2h2v2h1v5H7v-1H4V8H2V6H1z"/>
+      <path fill="#a8ba26" d="M1 1h5v1h2v2h2v2h1v4H9V8H7V6H5V4H3v2H2V4H1z"/>
+      <path fill="#eeeb62" d="M2 1h3v1H2zM6 2h2v1H6zM8 4h1v1H8z"/>
+      <path fill="#364811" d="M4 4h1v2H4zM5 6h2v1H5zM7 7h1v2H7zM8 9h2v1H8z"/>
+    </g>
+    <g id="bud">
+      <path fill="#4b3512" d="M0 1h1V0h3v1h1v3H4v1H1V4H0z"/>
+      <path fill="#fbad28" d="M1 1h3v3H1z"/><path fill="#fff098" d="M1 1h2v2H1z"/>
+    </g>
+  </defs>
+  <path fill="none" stroke="#30200c" stroke-width="2" d="M7 44V29h3v-6H8v-7h4v-3h4V9h9V7h13"/>
+  <use href="#leaf" transform="translate(3 3) scale(.9)"/>
+  <use href="#leaf" transform="translate(24 0) rotate(90) scale(.85)"/>
+  <use href="#leaf" transform="translate(26 16) rotate(180) scale(.65)"/>
+  <use href="#leaf" transform="translate(39 2) rotate(90) scale(.55)"/>
+  <use href="#leaf" transform="translate(0 24) rotate(-90) scale(.8)"/>
+  <use href="#leaf" transform="translate(19 25) rotate(180) scale(.7)"/>
+  <use href="#leaf" transform="translate(1 25) scale(.72)"/>
+  <use href="#leaf" transform="translate(14 40) rotate(180) scale(.55)"/>
+  <use href="#leaf" transform="translate(2 46) rotate(-90) scale(.45)"/>
+  <use href="#bud" x="10" y="11"/><use href="#bud" x="6" y="16"/><use href="#bud" x="25" y="6"/>
+</svg>

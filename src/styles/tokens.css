@@ -23,17 +23,18 @@
     --world-fallback: #28463e;
     --night: #1d2e36f5;
     --error: #751e15;
-    --wood: repeating-linear-gradient(3deg, #ffffff00 0 7px, #190e081f 8px 10px),
-      linear-gradient(160deg, #63462e, #2c1c15);
-    --parchment: radial-gradient(ellipse at 40% 30%, #fff2d6, #f2d9ac 72%, #dfbd89);
+    --wood-grain: url('../assets/ui/wood.svg');
+    --paper-grain: url('../assets/ui/paper.svg');
+    --wood: var(--wood-grain), linear-gradient(160deg, #734327, #301b11);
+    --parchment: var(--paper-grain), radial-gradient(ellipse at 40% 30%, #fff2d6, #f2d9ac 72%, #dfbd89);
     --action: linear-gradient(#49642d, #2b4320);
     --action-danger: linear-gradient(#843f2e, #652717);
     --action-secondary: #f1d39b;
 
-    --panel-border: 4px solid var(--edge);
-    --panel-shadow: 0 0 0 2px var(--gold), 4px 6px #20130eb0, inset 0 0 0 2px #aa7748;
-    --button-border: 2px solid #71502a;
-    --button-shadow: inset 0 0 0 1px #d8b570, 2px 2px #543820;
+    --panel-frame: url('../assets/ui/frame.svg') 24 / 24px round;
+    --small-frame: url('../assets/ui/trim.svg') 12 / 12px round;
+    --panel-shadow: 0 4px 0 #29170dbf, 0 6px 9px #1b100966, inset 0 0 18px #88451366;
+    --button-shadow: 0 3px 0 #321908b3, inset 0 1px #fff6bb70, inset 0 -2px #2d170e66;
     --focus-ring: 3px solid #14658a;
     --focus-on-dark: 2px solid #fff0bf;
     --focus-offset: 4px;

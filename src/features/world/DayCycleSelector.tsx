@@ -8,7 +8,7 @@ export interface DayCycleSelectorProps {
 export function DayCycleSelector({ selected, onSelect }: DayCycleSelectorProps) {
   return (
     <fieldset className="cycle">
-      <legend>El ciclo del día</legend>
+      <legend className="wood-plaque">El ciclo del día</legend>
       <div className="cycle-options">
         {environments.map((environment) => (
           <label className="cycle-option" key={environment.id}>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" shape-rendering="crispEdges">
+  <!-- Nine-slice frame. Keep each 24 px corner intact. -->
+  <defs>
+    <g id="rail">
+      <path fill="#28170f" d="M24 0h48v9H24z"/>
+      <path fill="#854326" d="M24 2h48v5H24z"/>
+      <path fill="#dda35e" d="M24 2h48v2H24zM24 6h48v1H24z"/>
+      <path fill="#ffda8b" d="M25 2h13v1H25zM48 2h8v1h-8zM64 2h6v1h-6z"/>
+      <path fill="#502717" d="M27 4h9v1h-9zM44 4h14v1H44zM49 5h15v1H49zM40 2h2v4h-1V4h-1zM63 3h1v2h-1z"/>
+      <path fill="#c67b3d" d="M34 5h8v1h-8zM57 3h4v1h-4zM67 4h4v2h-4z"/>
+      <path fill="#653519" opacity=".45" d="M24 9h48v1H24zM32 10h10v1H32zM58 10h8v1h-8z"/>
+    </g>
+    <g id="corner">
+      <path fill="#28170f" d="M0 24V12h2V8h3V5h3V2h4V0h12v9h-4v2h-5v3h-1v1h-3v5H9v4z"/>
+      <path fill="#884722" d="M2 24V13h2V9h3V7h2V4h4V2h11v5h-6v2h-5v4H9v5H7v6z"/>
+      <path fill="#e1a454" d="M2 24V13h2V9h3V7h2V4h4V2h11v2H14v2h-4v3H8v2H6v4H4v9zM6 24v-7h1v7zM17 6h7v1h-7z"/>
+      <path fill="#ffe3a0" d="M2 14h1v6H2zM4 10h2v3H4zM9 4h4v2H9zM14 2h5v1h-5z"/>
+      <path fill="#472719" d="M12 4h3v2h3v2h2v3h-2v2h-3v2h-2v3h-2v2H8v-2H6v-3H4v-3h2v-2h3V9h1V6h2z"/>
+      <path fill="#c57c35" d="M12 6h2v2h3v2h-2v2h-3v3h-2v2H8v-3H6v-2h4v-2h2z"/>
+      <path fill="#ffdb7a" d="M7 12h3v2H7zM12 7h2v3h-2zM10 10h2v2h-2z"/>
+      <path fill="#371d0f" d="M3 17h2v2H3zM17 3h2v2h-2zM8 7h1v1H8z"/>
+    </g>
+  </defs>
+  <use href="#rail"/><use href="#rail" transform="rotate(90 48 48)"/>
+  <use href="#rail" transform="rotate(180 48 48)"/><use href="#rail" transform="rotate(270 48 48)"/>
+  <use href="#corner"/><use href="#corner" transform="rotate(90 48 48)"/>
+  <use href="#corner" transform="rotate(180 48 48)"/><use href="#corner" transform="rotate(270 48 48)"/>
+</svg>
