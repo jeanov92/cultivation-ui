@@ -10,25 +10,21 @@ Frontend React para registrar y consultar sesiones de desarrollo personal.
 
 `npm run build` comprueba los tipos y genera `dist/`. `npm run preview` sirve esa compilación localmente. Para servir `dist/` con otro servidor, configura las rutas de la aplicación con fallback a `index.html` y enruta `/api` a Spring Boot en el mismo origen.
 
-## Registro rápido
+## Mi Cultivo · fase 4
 
-Inicio muestra hasta cuatro pares distintos de cultivo y actividad, ordenados por fecha descendente y luego por identificador descendente. Cada acceso abre el alta con esos dos campos editables. La fecha se inicializa en el día local. La duración y las notas quedan vacías. El envío ocurre al guardar. Con el historial vacío sigue disponible Nueva sesión.
+La interfaz consume el catálogo y las sesiones v2 de la API. El proxy de Vite debe apuntar a la versión actualizada. Usá una base separada para ensayos.
 
-## Resúmenes de Inicio
+- **Calendario** permite fijar la zona IANA, confirmar la cobertura y planificar o cancelar descansos. La zona y la primera fecha de cobertura son permanentes. Si vas a restaurar un respaldo, hacelo antes de configurar una base vacía.
+- **Cultivos** administra fichas, períodos y jornadas. Los cultivos sin sesiones también aparecen en Inicio. Los accesos rápidos conservan el UUID y la actividad.
+- **Sesiones** usa versiones al editar y borrar. El efectivo se declara o se calcula con total y pausas conocidos. Una pausa vacía significa que se desconoce. Al corregir minutos, revisá su precisión. Los detalles muestran también la procedencia, los campos adicionales y los avisos.
+- **Estadísticas** muestra el progreso, los días activos, la racha y las diferencias con las referencias declaradas. La API calcula el día de inicio en la zona del calendario. El historial incluye sesiones incompletas o futuras. El resumen solo agrega sesiones realizadas hasta hoy. Un día abierto sin actividad es provisional. La vista inicial abarca 14 días, pero la racha puede empezar antes.
+- **Datos** incluye importación JSON con vista previa, respaldo, índice, restauración y exportación de una selección revisable. Los documentos y reportes pueden contener información privada. Consultá la [guía de importación](../cultivation-api/IMPORT.md) y la [de respaldos](../cultivation-api/BACKUP_RESTORE.md).
 
-La lista de sesiones de la API alimenta los cultivos y los resúmenes. Al volver a Inicio tras guardar, editar o eliminar una sesión se actualiza la consulta. El día local se revisa a medianoche y cuando cambia la visibilidad de la página.
-
-- **Actividad reciente** muestra hasta tres sesiones con fecha igual o anterior a hoy. En caso de empate aparece primero el identificador más alto. Las sesiones futuras siguen disponibles en el historial.
-- **Tu ritmo semanal** suma minutos efectivos de lunes a domingo, sin fechas futuras. Se considera que cada sesión guardada representa tiempo completado sin pausas. Se cuenta una sola vez cada identificador. El detalle diario muestra los minutos por cultivo incluso sin distinguir los colores.
-- **Constancia** cuenta fechas locales consecutivas con al menos una sesión de duración positiva. Si hoy todavía no hay actividad, la racha puede continuar desde ayer. Un día completo sin actividad interrumpe la racha. El calendario muestra los últimos catorce días, incluido hoy. La racha puede ser mayor.
-
-La API no proporciona hora, estado ni pausas. Los [cálculos](src/features/statistics/statistics.ts) usan los minutos registrados. Los niveles y etapas de crecimiento quedan pendientes de definición.
-
-Para comprobar los selectores, el catálogo y las estadísticas con Node 26, ejecutá `node --test tests/*.test.mjs`.
+Con Node 26 ejecutá `node --test "tests/*.test.mjs"` y `npm run build`.
 
 ## Recursos visuales
 
-Los cuatro paisajes se sirven desde `public/assets/world/` y se configuran en [catalog.ts](src/features/world/catalog.ts). El selector usa versiones WebP de 224 × 126 en `public/assets/world/thumbs/` con el mismo nombre. Solo se descarga el paisaje completo del ambiente seleccionado. Las especies se definen por separado en [treeCatalog.ts](src/features/cultivations/treeCatalog.ts). El historial identifica los cultivos por nombre y proporciona sus actividades. Hasta que exista una asociación explícita, las tarjetas usan la ilustración neutral.
+Los cuatro paisajes se sirven desde `public/assets/world/` y se configuran en [catalog.ts](src/features/world/catalog.ts). El selector usa versiones WebP de 224 × 126 en `public/assets/world/thumbs/` con el mismo nombre. Solo se descarga el paisaje completo del ambiente seleccionado. Las especies se definen por separado en [treeCatalog.ts](src/features/cultivations/treeCatalog.ts). El catálogo identifica cada cultivo por UUID. Hasta que exista una asociación explícita, las tarjetas usan la ilustración neutral.
 
 ### Incorporar una especie
 

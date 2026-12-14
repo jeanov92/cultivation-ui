@@ -1,7 +1,7 @@
-import type { UseQueryResult } from '@tanstack/react-query'
+import { useQuery, type UseQueryResult } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import { Panel, PanelHeading } from '../../components/Panels'
-import { displayDate, type Session } from '../sessions/api'
+import { activityName, catalog, cropName, displayDate, minutes, statusName, type Session } from '../sessions/api'
 import { recentActivity } from '../sessions/recentActivity'
 
 interface RecentActivityProps {
@@ -29,20 +29,22 @@ export function RecentActivity({ sessions, today }: RecentActivityProps) {
 }
 
 function ActivityList({ sessions, today }: { sessions: Session[]; today: string }) {
+  const crops = useQuery(catalog)
   const { entries, hasFuture } = recentActivity(sessions, today)
   if (!sessions.length) return <p>Todavía no registraste sesiones.</p>
 
   return (
     <>
+      {!entries.length && <p>Sin actividad reciente con fecha.</p>}
       {entries.length > 0 && (
         <ol className="activity-list">
           {entries.map((session) => (
             <li key={session.id}>
               <Link to={'/sesiones/' + session.id}>
-                <strong>{session.activity}</strong>
-                <span>{session.cultivation}</span>
+                <strong>{activityName(session)}</strong>
+                <span>{cropName(crops.data, session.cultivationId)}</span>
                 <time dateTime={session.date}>{displayDate(session.date)}</time>
-                <span>{session.durationInMinutes} min</span>
+                <span>{session.status ? minutes(session.totalMinutes) : statusName(session)}</span>
               </Link>
             </li>
           ))}

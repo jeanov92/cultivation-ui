@@ -6,7 +6,7 @@ const palette = ['#53782c', '#815291', '#256579', '#ad5021', '#394985', '#933452
 
 export function WeeklyRhythm({ week, today }: { week: Statistics['week']; today: string }) {
   const { days, totals, minutes } = week
-  if (!minutes) return <p>Esta semana todavía no registraste actividad.</p>
+  if (!minutes) return <p>Sin minutos efectivos positivos informados o calculables esta semana.</p>
 
   const peak = Math.max(...days.map((day) => day.minutes))
   const ceiling = Math.ceil(peak / 30) * 30

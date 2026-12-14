@@ -4,6 +4,7 @@
 @import "./components.css";
 @import "./dashboard.css";
 @import "./statistics.css";
+@import "./workspace.css";
 
 @layer base {
   :root {

@@ -1,0 +1,29 @@
+.workspace { display: grid; gap: var(--space-lg); grid-template-columns: minmax(0, 1fr); align-content: start; }
+.workspace h2, .workspace h3 { margin-block: .6rem; }
+.workspace form, .workspace fieldset, .workspace label { display: grid; gap: .45rem; min-width: 0; }
+.workspace form, .workspace fieldset { gap: 1rem; margin-block: .9rem; }
+.workspace label { align-content: start; font-weight: bold; }
+.workspace .check { display: flex; align-items: center; gap: .55rem; font-weight: normal; }
+.workspace :is(input:not([type=checkbox]), select, textarea) {
+  display: block; width: 100%; min-width: 0; max-width: 100%; color: var(--ink); font: inherit;
+  font-weight: normal; border: 1px solid #886642; border-radius: .32rem; background: #fffaeb; padding: .58rem;
+}
+.workspace input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: #426429; }
+.workspace button { justify-self: start; }
+.workspace a:not(.button), .cultivation-info p a { text-decoration: underline; text-underline-offset: .2em; }
+.workspace article, .workspace details { padding-block: .8rem; border-top: 1px solid #99613680; }
+.workspace summary, .detail summary { cursor: pointer; font-weight: bold; padding-block: .5rem; }
+.workspace td { white-space: normal; }
+.workspace td:last-child { min-width: 10rem; }
+.workspace .notice { padding: .7rem; background: #fff0be; border-left: .25rem solid #96611c; }
+.workspace [role=alert] { color: var(--error); font-weight: 700; }
+.workspace pre, .detail pre { padding: .9rem; max-height: 23rem; font-size: .88rem; overflow: auto; background: #fffaeb; white-space: pre-wrap; margin-block: .7rem; }
+.workspace :is(.activity-row, .filters, .compare, .numbers) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:1rem; }
+.workspace :is(.activity-row, .filters) { align-items:end; }
+.workspace .numbers > div { border: 1px solid #ac814e; background: #f8e5bc; padding: .95rem; border-radius: .4rem; }
+.workspace .numbers strong { display:block; font-size:1.35rem; color:#385220; }
+.workspace .compare > div { min-width:0; }
+@container app (min-width: 64rem) {
+  .workspace .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.workspace article:target { background: #fff0be; }

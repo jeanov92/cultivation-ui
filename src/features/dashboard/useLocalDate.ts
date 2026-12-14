@@ -1,32 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { calendar, query } from '../sessions/api'
 
-function localDate(now: Date) {
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${now.getFullYear()}-${month}-${day}`
+export function useCalendarDay() {
+  const settings = useQuery(calendar)
+  return useQuery({ ...query<string>('calendar/today'), enabled: !!settings.data,
+    refetchInterval: 30000, refetchOnWindowFocus: 'always' })
 }
 
 export function useLocalDate() {
-  const [today, setToday] = useState(() => localDate(new Date()))
-
-  useEffect(() => {
-    let timer: number
-
-    function refreshDate() {
-      window.clearTimeout(timer)
-      const now = new Date()
-      setToday(localDate(now))
-      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
-      timer = window.setTimeout(refreshDate, midnight.getTime() - now.getTime())
-    }
-
-    refreshDate()
-    document.addEventListener('visibilitychange', refreshDate)
-    return () => {
-      window.clearTimeout(timer)
-      document.removeEventListener('visibilitychange', refreshDate)
-    }
-  }, [])
-
-  return today
+  const day = useCalendarDay()
+  return day.data ?? new Intl.DateTimeFormat('sv-SE').format(new Date())
 }

@@ -3,12 +3,12 @@ import { Link, NavLink } from 'react-router'
 
 const destinations = [
   { label: 'Inicio', icon: 'home', to: '/' },
-  { label: 'Cultivos', icon: 'sprout' },
+  { label: 'Cultivos', icon: 'sprout', to: '/cultivos' },
   { label: 'Sesiones', icon: 'calendar', to: '/sesiones' },
-  { label: 'Bitácora', icon: 'book' },
-  { label: 'Estadísticas', icon: 'chart' },
+  { label: 'Calendario', icon: 'book', to: '/calendario' },
+  { label: 'Estadísticas', icon: 'chart', to: '/estadisticas' },
   { label: 'Logros', icon: 'shield' },
-  { label: 'Ajustes', icon: 'gear' },
+  { label: 'Datos', icon: 'gear', to: '/datos' },
 ] as const
 
 type IconName = typeof destinations[number]['icon'] | 'lock' | 'menu' | 'close'

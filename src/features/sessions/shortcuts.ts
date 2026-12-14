@@ -1,13 +1,13 @@
 import type { Session } from './api'
 
-export type SessionPreset = Pick<Session, 'cultivation' | 'activity'>
+export type SessionPreset = {cultivation: string; activity: string; cultivationId?: string}
 
-export function sessionShortcuts(sessions: readonly Session[]): SessionPreset[] {
-  const recent = [...sessions].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id)
+export function sessionShortcuts(sessions: readonly (SessionPreset & Pick<Session, "date" | "id">)[]): SessionPreset[] {
+  const recent = [...sessions].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || String(b.id).localeCompare(String(a.id)))
   const shortcuts: SessionPreset[] = []
-  for (const { cultivation, activity } of recent) {
-    if (shortcuts.some((item) => item.cultivation === cultivation && item.activity === activity)) continue
-    shortcuts.push({ cultivation, activity })
+  for (const { cultivation, activity, cultivationId } of recent) {
+    if (shortcuts.some((item) => item.cultivationId === cultivationId && item.cultivation === cultivation && item.activity === activity)) continue
+    shortcuts.push(cultivationId ? { cultivationId, cultivation, activity } : { cultivation, activity })
     if (shortcuts.length === 4) break
   }
   return shortcuts
@@ -19,5 +19,5 @@ export function readPreset(state: unknown): SessionPreset | undefined {
   const { cultivation, activity } = state
   if (typeof cultivation !== 'string' || typeof activity !== 'string') return
   if (!cultivation.trim() || !activity.trim() || cultivation.length > 255 || activity.length > 255) return
-  return { cultivation, activity }
+  return "cultivationId" in state && typeof state.cultivationId === "string" ? { cultivationId: state.cultivationId, cultivation, activity } : { cultivation, activity }
 }

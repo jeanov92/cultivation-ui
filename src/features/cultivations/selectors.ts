@@ -2,17 +2,22 @@ import type { Session } from '../sessions/api'
 import type { TreeSelection } from './treeCatalog'
 
 export interface Cultivation extends TreeSelection {
+  id: string
+  count: number
   name: string
   activities: string[]
 }
 
-export function groupCultivations(sessions: readonly Session[]): Cultivation[] {
-  const groups = new Map<string, Set<string>>()
-  for (const { cultivation, activity } of sessions) {
-    const activities = groups.get(cultivation)
-    if (activities) activities.add(activity)
-    else groups.set(cultivation, new Set([activity]))
+export function catalogCards(crops: {id:string; name:string}[], sessions: Session[]): Cultivation[] {
+  const groups = new Map(crops.map(c => [c.id, { count: 0, activities: new Set<string>() }]))
+  for (const session of sessions) {
+    const group = groups.get(session.cultivationId)
+    if (!group) continue
+    group.count++
+    for (const activity of session.activities ?? []) group.activities.add(activity.name)
   }
-
-  return Array.from(groups, ([name, activities]) => ({ name, activities: [...activities] }))
+  return crops.map(({id, name}) => {
+    const group = groups.get(id)!
+    return { id, name, count: group.count, activities: [...group.activities] }
+  })
 }

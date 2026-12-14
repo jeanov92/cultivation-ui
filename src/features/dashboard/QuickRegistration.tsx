@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
-import type { Session } from '../sessions/api'
+import { cropName, type Crop, type Session } from '../sessions/api'
 import { sessionShortcuts } from '../sessions/shortcuts'
 
-export function QuickRegistration({ sessions }: { sessions?: Session[] }) {
-  const shortcuts = sessionShortcuts(sessions ?? [])
+export function QuickRegistration({ sessions, crops }: { sessions?: Session[]; crops?: Crop[] }) {
+  const shortcuts = sessionShortcuts((sessions ?? []).flatMap(s => (s.activities ?? []).map(activity => ({
+    activity: activity.name, cultivationId: s.cultivationId, cultivation: cropName(crops, s.cultivationId), date: s.date, id: s.id
+  }))))
 
   return (
     <aside className="dashboard-registration ornamental-frame leafy" aria-label="Registro de sesiones">

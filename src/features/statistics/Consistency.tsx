@@ -1,7 +1,7 @@
 import { displayDate } from '../sessions/api'
-import type { Statistics } from './statistics'
+import { states, type DayResult } from './report'
 
-export function Consistency({ streak, calendar }: Statistics['consistency']) {
+export function Consistency({ streak, calendar }: { streak: number; calendar: DayResult[] }) {
   return (
     <div className="consistency">
       <strong>
@@ -15,17 +15,18 @@ export function Consistency({ streak, calendar }: Statistics['consistency']) {
       </strong>
       <span>de cultivo continuo</span>
       <ol aria-label="Últimos 14 días, hasta hoy">
-        {calendar.map(({ date, active }) => {
-          const description = displayDate(date) + (active ? ' con actividad' : ' sin actividad')
+        {calendar.map(({ date, state }) => {
+          const description = displayDate(date) + ' · ' + states[state]
+          const active = state === 'active'
           return (
             <li key={date} title={description} className={active ? 'active' : undefined}>
               <time dateTime={date} className="sr-only">{description}</time>
-              <span aria-hidden="true">{active ? '✓' : Number(date.slice(-2))}</span>
+              <span aria-hidden="true">{active ? '✓' : state === 'plannedRest' ? '☾' : state === 'pending' ? '◷' : Number(date.slice(-2))}</span>
             </li>
           )
         })}
       </ol>
-      <small>Últimos 14 días · hoy al final</small>
+      <small>14 días · ☾ descanso · ◷ en curso</small>
     </div>
   )
 }
